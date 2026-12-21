@@ -1,0 +1,53 @@
+body {
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border: 0;
+  border-radius: 0.75rem;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background-color: #0d6efd;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-mark-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.75rem;
+}
+
+.role-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.results-dimmed {
+  opacity: 0.65;
+  transition: opacity 150ms ease;
+}

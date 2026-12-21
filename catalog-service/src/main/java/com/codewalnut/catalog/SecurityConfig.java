@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.*;
@@ -23,11 +24,10 @@ public class SecurityConfig {
         var converter=new JwtAuthenticationConverter(); converter.setJwtGrantedAuthoritiesConverter(roles);
         return http.csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(a -> a.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll().requestMatchers("/actuator/health").permitAll()
-
-                // TODO configure method-specific and role-specific access.
-                .requestMatchers("/api/products/**").denyAll()
-
+            .authorizeHttpRequests(a -> a.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll().
+                    requestMatchers(HttpMethod.GET, "/api/products/search").hasAnyRole("VIEWER", "ADMIN")
+                    .requestMatchers(HttpMethod.PATCH, "/api/products/**").hasRole("ADMIN")
+                    .requestMatchers("/actuator/health").permitAll()
                 .anyRequest().denyAll())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
             .build();

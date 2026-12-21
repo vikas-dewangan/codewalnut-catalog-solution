@@ -18,8 +18,9 @@ public class LoginController {
     public record LoginResponse(String accessToken, String role) {}
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
-
-        throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,"Implement login validation and token issuance");
-
+        UserAccount account = users.findById(request.username())
+                .filter(user -> passwords.matches(request.password(), user.passwordHash()))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password"));
+        return new LoginResponse(tokens.issue(account), account.role());
     }
 }
